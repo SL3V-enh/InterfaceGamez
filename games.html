@@ -1,0 +1,452 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Games - Interface Gamez</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #070a12;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 13%;
+            background: #080a10;
+            border-bottom: 1px solid #171b27;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-image {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .logo-subtitle {
+            color: #4380e9;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+            .nav-links a {
+                color: #8d96aa;
+                text-decoration: none;
+                font-size: 15px;
+                transition: 0.2s;
+            }
+
+                .nav-links a:hover,
+                .nav-links .active {
+                    color: white;
+                }
+
+        .online {
+            color: #00c878;
+            border: 1px solid #075a42;
+            background: #061b15;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+        }
+
+        /* GAMES PAGE */
+
+        .games-page {
+            min-height: calc(100vh - 70px);
+            padding: 75px 20px;
+            background: radial-gradient(circle at 20% 30%, #12325c 1px, transparent 2px), radial-gradient(circle at 70% 20%, #16416c 1px, transparent 2px), radial-gradient(circle at 85% 70%, #12325c 1px, transparent 2px), radial-gradient(circle at 35% 80%, #16416c 1px, transparent 2px), #070a12;
+            background-size: 180px 180px;
+        }
+
+        .games-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .badge {
+            display: inline-block;
+            color: #5c9aff;
+            background: #0b1d3d;
+            border: 1px solid #153d78;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .games-header h1 {
+            font-size: 52px;
+            margin-bottom: 18px;
+        }
+
+        .blue-text {
+            color: #6ca2ff;
+        }
+
+        .games-header p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #8c9ab2;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* GAME GRID */
+
+        .games-grid {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .game-card {
+            background: #0d111c;
+            border: 1px solid #1d2637;
+            border-radius: 18px;
+            padding: 16px;
+            transition: 0.25s;
+        }
+
+            .game-card:hover {
+                transform: translateY(-5px);
+                border-color: #356fe7;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            }
+
+        /* THUMBNAIL */
+
+        .game-thumbnail {
+            width: 100%;
+            height: 165px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #12325c, #2463eb);
+            margin-bottom: 18px;
+        }
+
+            .game-thumbnail img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+        /* GAME INFO */
+
+        .game-card h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .genre {
+            color: #71809a;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #ffd35c;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .play-button {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #2463eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(36, 99, 235, 0.25);
+        }
+
+            .play-button:hover {
+                background: #3472f5;
+            }
+
+        /* COMING SOON */
+
+        .coming-soon {
+            display: flex;
+            min-height: 300px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .coming-soon-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            background: #171d2b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .coming-soon h2 {
+            margin-bottom: 10px;
+        }
+
+        .coming-soon p {
+            color: #68758a;
+            font-size: 14px;
+        }
+
+        /* CENTER FOURTH CARD */
+
+        .fourth-card {
+            grid-column: 2;
+        }
+
+        /* BACK BUTTON */
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 50px auto 0;
+            padding: 14px 28px;
+            border-radius: 12px;
+            background: #2463eb;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 0 25px rgba(36, 99, 235, 0.4);
+        }
+
+            .back-button:hover {
+                background: #3472f5;
+            }
+
+        /* PHONE */
+
+        @media (max-width: 900px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .fourth-card {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .games-header h1 {
+                font-size: 40px;
+            }
+
+            .games-header p {
+                font-size: 16px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+
+            <img class="logo-image"
+                 src="images/logo.png"
+                 alt="Interface Gamez logo">
+
+            <div>
+                <div class="logo-text">
+                    Interface Gamez
+                </div>
+
+                <div class="logo-subtitle">
+                    ROBLOX STUDIO
+                </div>
+            </div>
+
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="games.html" class="active">Games</a>
+            <a href="contacts.html">Contact</a>
+        </div>
+
+        <div class="online">
+            ● 45K+ Online
+        </div>
+
+    </nav>
+
+
+    <!-- GAMES -->
+
+    <main class="games-page">
+
+        <div class="games-header">
+
+            <div class="badge">
+                ⚡ OUR GAMES
+            </div>
+
+            <h1>
+                EXPLORE OUR
+                <span class="blue-text">EXPERIENCES</span>
+            </h1>
+
+            <p>
+                Discover the worlds we're creating at Interface Gamez.
+                More experiences are on the way.
+            </p>
+
+        </div>
+
+
+        <div class="games-grid">
+
+            <!-- GAME 1 -->
+
+            <div class="game-card">
+
+                <div class="game-thumbnail">
+                    <img src="images/game-thumbnail.png"
+                         alt="Game thumbnail">
+                </div>
+
+                <h2>Sword Battles</h2>
+
+                <p class="genre">
+                    Action • Multiplayer
+                </p>
+
+                <p class="rating">
+                    ★ 4.8 / 5
+                </p>
+
+                <a class="play-button"
+                   href="games.html">
+                    ▶ Play Now
+                </a>
+
+            </div>
+
+
+            <!-- GAME 2 -->
+
+            <div class="game-card coming-soon">
+
+                <div class="coming-soon-icon">
+                    🔒
+                </div>
+
+                <h2>Coming Soon</h2>
+
+                <p>
+                    Something exciting is being developed.
+                </p>
+
+            </div>
+
+
+            <!-- GAME 3 -->
+
+            <div class="game-card coming-soon">
+
+                <div class="coming-soon-icon">
+                    🔒
+                </div>
+
+                <h2>Coming Soon</h2>
+
+                <p>
+                    Something exciting is being developed.
+                </p>
+
+            </div>
+
+
+            <!-- GAME 4 -->
+
+            <div class="game-card coming-soon fourth-card">
+
+                <div class="coming-soon-icon">
+                    🔒
+                </div>
+
+                <h2>Coming Soon</h2>
+
+                <p>
+                    Something exciting is being developed.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a href="index.html" class="back-button">
+            ← Back to Home
+        </a>
+
+    </main>
+
+</body>
+</html>
