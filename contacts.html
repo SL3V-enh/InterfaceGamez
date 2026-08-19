@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact - Interface Gamez</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #070a12;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 13%;
+            background: #080a10;
+            border-bottom: 1px solid #171b27;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-image {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .logo-subtitle {
+            color: #4380e9;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+            .nav-links a {
+                color: #8d96aa;
+                text-decoration: none;
+                font-size: 15px;
+                transition: 0.2s;
+            }
+
+                .nav-links a:hover,
+                .nav-links .active {
+                    color: white;
+                }
+
+        .online {
+            color: #00c878;
+            border: 1px solid #075a42;
+            background: #061b15;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+        }
+
+        /* CONTACT PAGE */
+
+        .contact-page {
+            min-height: calc(100vh - 70px);
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(circle at 20% 30%, #12325c 1px, transparent 2px), radial-gradient(circle at 70% 20%, #16416c 1px, transparent 2px), radial-gradient(circle at 85% 70%, #12325c 1px, transparent 2px), radial-gradient(circle at 35% 80%, #16416c 1px, transparent 2px), #070a12;
+            background-size: 180px 180px;
+        }
+
+        .badge {
+            display: inline-block;
+            color: #5c9aff;
+            background: #0b1d3d;
+            border: 1px solid #153d78;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .contact-page h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+        }
+
+        .blue-text {
+            color: #6ca2ff;
+        }
+
+        .contact-description {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #8c9ab2;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* SOCIAL CARDS */
+
+        .socials {
+            max-width: 950px;
+            margin: 55px auto 0;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-card {
+            width: 270px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #0d111c;
+            border: 1px solid #1d2637;
+            border-radius: 18px;
+            text-decoration: none;
+            color: white;
+            transition: 0.25s;
+        }
+
+            .social-card:hover {
+                transform: translateY(-6px);
+                border-color: #356fe7;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            }
+
+        .social-icon {
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-radius: 22px;
+            background: #171d2b;
+            font-size: 52px;
+            font-weight: bold;
+        }
+
+        .roblox-icon {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 22px;
+            margin-bottom: 20px;
+        }
+
+        .social-card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .social-link {
+            color: #6c9eff;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 45px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            background: #2463eb;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 0 25px rgba(36, 99, 235, 0.4);
+        }
+
+            .back-button:hover {
+                background: #3472f5;
+            }
+
+        /* PHONE */
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .contact-page h1 {
+                font-size: 40px;
+            }
+
+            .contact-description {
+                font-size: 16px;
+            }
+
+            .social-card {
+                width: 90%;
+                max-width: 350px;
+            }
+        }
+
+        .discord-icon {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 22px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+
+            <img class="logo-image"
+                src="logo.png"
+                 alt="Interface Gamez logo">
+
+            <div>
+                <div class="logo-text">
+                    Interface Gamez
+                </div>
+
+                <div class="logo-subtitle">
+                    ROBLOX STUDIO
+                </div>
+            </div>
+
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+           <a href="games.html">Games</a>
+            <a href="contacts.html">Contact</a>
+        </div>
+
+        <div class="online">
+            ● 45K+ Online
+        </div>
+
+    </nav>
+
+
+    <!-- CONTACT CONTENT -->
+
+    <section class="contact-page">
+
+        <div class="badge">
+            ⚡ CONNECT WITH US
+        </div>
+
+        <h1>
+            FIND <span class="blue-text">INTERFACE GAMEZ</span>
+        </h1>
+
+        <p class="contact-description">
+            Follow us, join our community, and stay up to date
+            with everything happening at Interface Gamez.
+        </p>
+
+
+        <!-- SOCIAL LINKS -->
+
+        <div class="socials">
+
+            <!-- X / TWITTER -->
+
+            <a class="social-card"
+               href="https://x.com/UIArtist_"
+               target="_blank">
+
+                <div class="social-icon">
+                    𝕏
+                </div>
+
+                <h2>Twitter / X</h2>
+
+                <div class="social-link">
+                    @UIArtist_
+                </div>
+
+            </a>
+
+
+            <!-- ROBLOX -->
+
+            <a class="social-card"
+               href="https://www.roblox.com/communities/178147603/Rchiv3d-Hangout#!/about"
+               target="_blank">
+
+                <img class="roblox-icon"
+                  src="logo.png"
+                     alt="Interface Gamez Roblox logo">
+
+                <h2>Roblox Community</h2>
+
+                <div class="social-link">
+                    Join our community
+                </div>
+
+            </a>
+
+
+            <!-- DISCORD -->
+
+            <a class="social-card"
+               href="https://discord.gg/jqwmrfhTZb"
+               target="_blank">
+
+                <img class="discord-icon"
+                   src="discord-logo.png"
+                     alt="Discord logo">
+
+                <h2>Discord</h2>
+
+                <div class="social-link">
+                    Join our server
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <a href="index.html" class="back-button">
+            ← Back to Home
+        </a>
+
+    </section>
+
+</body>
+</html>
