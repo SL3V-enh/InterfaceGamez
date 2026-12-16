@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "crosshairs": [
+    {
+      "file": "Chevron__Starter Pack.png",
+      "name": "Chevron",
+      "author": "Starter Pack"
+    },
+    {
+      "file": "Circle Cross__Starter Pack.png",
+      "name": "Circle Cross",
+      "author": "Starter Pack"
+    },
+    {
+      "file": "Corners__Starter Pack.png",
+      "name": "Corners",
+      "author": "Starter Pack"
+    },
+    {
+      "file": "Cyan Cross__Starter Pack.png",
+      "name": "Cyan Cross",
+      "author": "Starter Pack"
+    },
+    {
+      "file": "Four Dots__Starter Pack.png",
+      "name": "Four Dots",
+      "author": "Starter Pack"
+    },
+    {
+      "file": "Heart__Starter Pack.png",
+      "name": "Heart",
+      "author": "Starter Pack"
+    },
+    {
+      "file": "Neon Ring__Starter Pack.png",
+      "name": "Neon Ring",
+      "author": "Starter Pack"
+    },
+    {
+      "file": "Pixel Plus__Starter Pack.png",
+      "name": "Pixel Plus",
+      "author": "Starter Pack"
+    }
+  ]
+}
