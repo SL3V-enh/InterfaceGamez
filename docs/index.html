@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple Crosshair support</title>
+<meta name="description" content="Help, guides and answers for Purple Crosshair, the free crosshair overlay for Windows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1b2e'/%3E%3Cpath d='M16 5v7M16 20v7M5 16h7M20 16h7' stroke='%23a855f7' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23a855f7'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f4fb; --panel:#ffffff; --text:#1d1a2b; --muted:#5d5875; --line:#e3def0;
+  --accent:#7c3aed; --accent-soft:#efe7ff; --code:#f1edfa; --shadow:0 1px 2px rgba(30,20,60,.06),0 8px 24px rgba(30,20,60,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f0d18; --panel:#17142a; --text:#ece8f8; --muted:#a9a3c4; --line:#2b2645;
+         --accent:#b98bff; --accent-soft:#251d43; --code:#201b38; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.top nav{display:flex;gap:16px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:15px}
+.top nav a:hover{color:var(--accent)}
+.hero{padding:48px 0 28px}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.search{margin:26px 0 8px;position:relative}
+.search input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--text);box-shadow:var(--shadow)}
+.card b{display:block;margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px}
+section{padding:30px 0 6px}
+section h2{font-size:24px;margin:0 0 14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:0 18px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-weight:700}
+details[open] summary::after{content:"\2212"}
+details > div{padding:0 0 14px;color:var(--text)}
+details > div p{margin:0 0 10px}
+kbd,code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:14px/1.5 Consolas,ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);font-size:14px}
+tr:last-child td{border-bottom:none}
+.note{background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin:12px 0}
+ol,ul{padding-left:22px;margin:0 0 10px}
+.empty{display:none;color:var(--muted);padding:10px 2px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:14px}
+@media (max-width:600px){ .top{flex-direction:column;align-items:flex-start} th,td{padding:8px 10px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1e1b2e"/><path d="M16 5v7M16 20v7M5 16h7M20 16h7" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="1.8" fill="#a855f7"/></svg>
+      Purple Crosshair
+    </a>
+    <nav>
+      <a href="#start">Get started</a>
+      <a href="#faq">FAQ</a>
+      <a href="#shortcuts">Shortcuts</a>
+      <a href="#fix">Fix a problem</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Purple Crosshair support centre</h1>
+    <p>Guides and answers for the free crosshair overlay for Windows. Search below, or pick a topic.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/SL3V-enh/InterfaceGamez/releases/latest">Download the latest version</a>
+      <a class="btn" href="#contact">Ask for help</a>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search help, for example &quot;rainbow&quot; or &quot;fullscreen&quot;" aria-label="Search the help">
+    </div>
+    <p class="empty" id="empty">No answers match that. Try a different word, or <a href="#contact">ask us</a>.</p>
+    <div class="cards">
+      <a class="card" href="#start"><b>Getting started</b><span>Download, open and set up your first crosshair.</span></a>
+      <a class="card" href="#faq-custom"><b>Custom crosshairs</b><span>Upload your own image or grab one from the Library.</span></a>
+      <a class="card" href="#faq-profiles"><b>Profiles and codes</b><span>Save setups per game and share them with friends.</span></a>
+      <a class="card" href="#fix"><b>Fix a problem</b><span>Crosshair not showing, warnings, updates and more.</span></a>
+    </div>
+  </div>
+
+  <section id="start">
+    <h2>Getting started</h2>
+    <details open><summary>Download and open the app</summary><div>
+      <ol>
+        <li>Go to the <a href="https://github.com/SL3V-enh/InterfaceGamez/releases/latest">latest release</a> and download <code>PurpleCrosshair.exe</code>.</li>
+        <li>Put it in a normal folder you'll keep, for example your Documents folder. Don't leave it inside a zip file.</li>
+        <li>Double-click it. If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. This happens because the app isn't code-signed. It is not a virus warning.</li>
+        <li>Your crosshair appears in the middle of the screen straight away, and a purple icon appears in the system tray near the clock.</li>
+      </ol>
+    </div></details>
+    <details><summary>Pick and change your crosshair</summary><div>
+      <p>Open the app and go to <b>Crosshairs</b>. Click any tile to use it, then change the colour, size, thickness and opacity underneath. Everything saves automatically.</p>
+      <p>The <b>Style</b> page has outline colour and size, rainbow mode, a live preview and the nudge sliders, which move the crosshair a few pixels if your game's centre is slightly off.</p>
+    </div></details>
+    <details><summary>Quick settings without opening the full app</summary><div>
+      <p>Click the tray icon once, or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd>. A small panel opens where you can show or hide the crosshair, switch crosshairs and profiles, and change size, opacity, colour, outline and rainbow. Double-click the tray icon to open the full app.</p>
+    </div></details>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is Purple Crosshair free?</summary><div><p>Yes, completely free.</p></div></details>
+    <details><summary>Can I get banned for using it?</summary><div>
+      <p>Purple Crosshair only draws a picture on top of your screen. It never reads or changes a game's memory or files. Some competitive games still don't allow overlays, so check your game's rules before using it online. You use it at your own risk.</p>
+    </div></details>
+    <details><summary>Will it slow my games down?</summary><div>
+      <p>It's built to be tiny. The crosshair only redraws when you change something, and the app does almost nothing while you play. Rainbow mode redraws about 30 times a second, which is still very small. The side menu and the quick settings panel show the app's own CPU and memory use live, so you can check for yourself.</p>
+    </div></details>
+    <details id="faq-custom"><summary>How do I use my own crosshair image?</summary><div>
+      <p>Go to <b>Custom</b> and click <b>Add image...</b>. PNG, JPG, BMP, GIF and TGA work, up to 1024 x 1024 pixels.</p>
+      <ul>
+        <li>A PNG with a transparent background looks best.</li>
+        <li>Use an even width and height, for example 64 x 64, so it sits exactly in the centre.</li>
+        <li>Tick <b>Recolour with my colour</b> to paint it in your chosen colour, or turn on rainbow.</li>
+      </ul>
+    </div></details>
+    <details><summary>What is the Library and how do I submit a crosshair?</summary><div>
+      <p>The <b>Library</b> page shows crosshairs made by the community. Click one, then <b>Use this crosshair</b> to add it to your Custom page.</p>
+      <p>To share your own, click <b>Submit yours...</b> in the app and attach your image. Every submission is checked by hand before it appears, so it can take a little while.</p>
+    </div></details>
+    <details id="faq-profiles"><summary>What are profiles and share codes?</summary><div>
+      <p>A profile saves a whole crosshair setup. On the <b>Profiles</b> page, set up a crosshair, type a name and click <b>Save as new</b>. Link it to a game (click <b>Detect</b>, then switch to the game) and the app switches to it automatically when that game is in front.</p>
+      <p><b>Copy code</b> gives you a short code starting with <code>PCX1;</code> that you can paste to a friend. They click <b>Paste code</b> to get the same crosshair. Custom images can't be shared in a code.</p>
+    </div></details>
+    <details><summary>Can I change how the app looks?</summary><div>
+      <p>Yes. In <b>Settings</b> you can pick a theme (including High contrast), an accent colour, the tile size and the UI size. On the <b>Style</b> page you can choose a background picture for the side menu and galleries, and set how much it's dimmed.</p>
+    </div></details>
+    <details><summary>How do updates work?</summary><div>
+      <p>The app checks for new versions when it starts and every few hours. When one is ready, click <b>Restart to update</b> at the bottom of the window. If a new version ever fails to start, the app goes back to the previous one by itself. You can turn automatic checks off in <b>Settings</b>.</p>
+    </div></details>
+    <details><summary>Are accounts and creator profiles available?</summary><div>
+      <p>Not yet. Accounts, creator profiles, followers and likes are coming in a future update. This page will explain how they work and what's stored when they arrive.</p>
+    </div></details>
+  </section>
+
+  <section id="shortcuts">
+    <h2>Keyboard shortcuts</h2>
+    <p>You can change these in <b>Settings</b>. They pause while the Settings page is open, so you can set new ones.</p>
+    <table>
+      <tr><th>Action</th><th>Default shortcut</th></tr>
+      <tr><td>Show or hide the crosshair</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></td></tr>
+      <tr><td>Next / previous crosshair</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>]</kbd> / <kbd>[</kbd></td></tr>
+      <tr><td>Next / previous profile</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Page Down</kbd> / <kbd>Page Up</kbd></td></tr>
+      <tr><td>Jump to profile 1 to 9</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd> to <kbd>F9</kbd></td></tr>
+      <tr><td>Open the app</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd></td></tr>
+      <tr><td>Quick settings</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd></td></tr>
+      <tr><td>Switch pages (app open)</td><td><kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>6</kbd></td></tr>
+      <tr><td>Hide the window or panel</td><td><kbd>Esc</kbd></td></tr>
+    </table>
+  </section>
+
+  <section id="fix">
+    <h2>Fix a problem</h2>
+    <details><summary>The crosshair doesn't show in my game</summary><div>
+      <ul>
+        <li>Set the game to <b>Borderless</b> or <b>Windowed fullscreen</b>. Overlays can't appear over "exclusive" fullscreen.</li>
+        <li>Check <b>Show crosshair</b> is ticked, or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>.</li>
+        <li>If <b>Only show in linked games</b> is on in Settings, the crosshair only appears while a game linked to a profile is in front.</li>
+      </ul>
+    </div></details>
+    <details><summary>The crosshair isn't in the exact centre</summary><div>
+      <p>Turn on <b>Centre on the game window</b> in Settings if your game runs in a window. For a pixel or two out, use <b>Nudge X / Nudge Y</b> on the Style page.</p>
+    </div></details>
+    <details><summary>"Windows protected your PC" appears</summary><div>
+      <p>Click <b>More info</b>, then <b>Run anyway</b>. Windows shows this for apps that aren't code-signed, which costs money every year. Only download the app from the official release page.</p>
+    </div></details>
+    <details><summary>It says "the application is still open"</summary><div>
+      <p>Purple Crosshair keeps running in the tray when you close its window. Right-click the tray icon and choose <b>Exit</b>. If that doesn't work, open Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>), find Purple Crosshair, and click <b>End task</b>.</p>
+    </div></details>
+    <details><summary>Updates aren't arriving</summary><div>
+      <p>Click <b>Check for updates</b> at the bottom of the app. If it says it couldn't check, make sure you're online and that a firewall isn't blocking it. The app must live in a normal folder (not Program Files) so it can replace itself.</p>
+    </div></details>
+    <details><summary>Start again with default settings</summary><div>
+      <p>Go to <b>Settings</b> and click <b>Reset settings</b>. Your profiles and custom crosshairs are kept. Everything the app saves is in <code>%APPDATA%\PurpleCrosshair</code>, which <b>Open data folder</b> takes you to.</p>
+    </div></details>
+    <details><summary>The app crashed</summary><div>
+      <p>It restarts itself automatically and writes a short note to <code>crash.log</code> in the data folder. If it keeps happening, send us that file (see below).</p>
+    </div></details>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p>Purple Crosshair keeps your settings, profiles and images on your own PC. It goes online only to check for updates and to load the community Library, and it doesn't send any personal information when it does. To link a profile to a game, it reads only the name of the program in front, such as <code>RobloxPlayerBeta.exe</code>.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="note">
+      <p style="margin:0 0 8px">Still stuck, found a bug or have an idea? <a href="https://github.com/SL3V-enh/InterfaceGamez/issues/new">Open a request on GitHub</a> and tell us:</p>
+      <ul style="margin:0">
+        <li>your app version (bottom-left of the app),</li>
+        <li>what you did and what happened,</li>
+        <li>a screenshot, if you can.</li>
+      </ul>
+      <p style="margin:8px 0 0">Requests on GitHub are public, so don't include passwords or personal details.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Purple Crosshair is a free, independent app and isn't connected to any game or game company.</div>
+</footer>
+
+<script>
+(function () {
+  var q = document.getElementById('q'), empty = document.getElementById('empty');
+  var items = Array.prototype.slice.call(document.querySelectorAll('main details'));
+  q.addEventListener('input', function () {
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function (d) {
+      var hit = !term || d.textContent.toLowerCase().indexOf(term) !== -1;
+      d.style.display = hit ? '' : 'none';
+      if (term && hit) { d.open = true; shown++; }
+      if (!term) d.open = d === items[0];
+    });
+    document.querySelectorAll('main section').forEach(function (s) {
+      var any = s.querySelector('details') ? Array.prototype.some.call(s.querySelectorAll('details'), function (d) { return d.style.display !== 'none'; }) : true;
+      s.style.display = (!term || any) ? '' : 'none';
+    });
+    empty.style.display = term && !shown ? 'block' : 'none';
+  });
+})();
+</script>
+</body>
+</html>
