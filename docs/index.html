@@ -57,6 +57,14 @@ tr:last-child td{border-bottom:none}
 ol,ul{padding-left:22px;margin:0 0 10px}
 .empty{display:none;color:var(--muted);padding:10px 2px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:14px}
+#acct{display:none;margin:28px 0 0}
+#acct h2{margin:0 0 8px;font-size:22px}
+#acct form{display:grid;gap:10px;max-width:420px;margin-top:12px}
+#acct input{padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
+#acct input:focus{outline:2px solid var(--accent);outline-offset:1px}
+#acct button{padding:11px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer;justify-self:start}
+#acct button:disabled{opacity:.6;cursor:default}
+#acct .msg{margin:6px 0 0;font-weight:600}
 @media (max-width:600px){ .top{flex-direction:column;align-items:flex-start} th,td{padding:8px 10px} }
 </style>
 </head>
@@ -78,6 +86,18 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;colo
 </header>
 
 <main class="wrap">
+  <section id="acct" class="note" aria-live="polite">
+    <h2 id="acct-title">Your account</h2>
+    <p id="acct-text"></p>
+    <form id="acct-form" hidden>
+      <label for="pw1">New password (at least 6 characters)</label>
+      <input id="pw1" type="password" autocomplete="new-password" minlength="6" maxlength="72" required>
+      <label for="pw2">Type it again</label>
+      <input id="pw2" type="password" autocomplete="new-password" minlength="6" maxlength="72" required>
+      <button id="pw-save" type="submit">Save new password</button>
+    </form>
+    <p class="msg" id="acct-msg"></p>
+  </section>
   <div class="hero">
     <h1>Purple Crosshair support centre</h1>
     <p>Guides and answers for the free crosshair overlay for Windows. Search below, or pick a topic.</p>
@@ -135,7 +155,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;colo
     </div></details>
     <details><summary>What is the Library and how do I submit a crosshair?</summary><div>
       <p>The <b>Library</b> page shows crosshairs made by the community. Click one, then <b>Use this crosshair</b> to add it to your Custom page.</p>
-      <p>To share your own, click <b>Submit yours...</b> in the app and attach your image. Every submission is checked by hand before it appears, so it can take a little while.</p>
+      <p>Use the tabs at the top: <b>Top</b> (most liked), <b>New</b>, <b>Following</b> (crosshairs from creators you follow) and <b>Favourites</b>. Select a crosshair to <b>Like</b> it, save it as a <b>Favourite</b> or <b>View creator</b>. A gold star marks Crosshair of the Week.</p>
+      <p>To share your own, sign in, type a name in the <b>Share yours</b> box at the bottom of the Library page and click <b>Upload yours...</b>. Every crosshair is checked by hand before it appears, so it can take a little while. You'll get a notification when it's approved.</p>
     </div></details>
     <details id="faq-profiles"><summary>What are profiles and share codes?</summary><div>
       <p>A profile saves a whole crosshair setup. On the <b>Profiles</b> page, set up a crosshair, type a name and click <b>Save as new</b>. Link it to a game (click <b>Detect</b>, then switch to the game) and the app switches to it automatically when that game is in front.</p>
@@ -147,8 +168,20 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;colo
     <details><summary>How do updates work?</summary><div>
       <p>The app checks for new versions when it starts and every few hours. When one is ready, click <b>Restart to update</b> at the bottom of the window. If a new version ever fails to start, the app goes back to the previous one by itself. You can turn automatic checks off in <b>Settings</b>.</p>
     </div></details>
-    <details><summary>Are accounts and creator profiles available?</summary><div>
-      <p>Not yet. Accounts, creator profiles, followers and likes are coming in a future update. This page will explain how they work and what's stored when they arrive.</p>
+    <details id="faq-account"><summary>How do accounts work?</summary><div>
+      <p>Go to <b>Account</b> in the app, type your email, a password and a username, and click <b>Create account</b>. Click the link in the confirmation email, then come back and click <b>Sign in</b>. You don't need an account to use crosshairs, only to share, like, follow and save favourites.</p>
+      <p>You can add a profile picture, a banner and a description. These are checked before other players can see them. Profiles are public unless you untick <b>Public profile</b>.</p>
+      <p>The <b>Notifications</b> button (and a dot next to Account) tells you when someone follows you, likes your crosshair, or when something you uploaded is approved.</p>
+    </div></details>
+    <details id="faq-password"><summary>I forgot my password</summary><div>
+      <p>On the <b>Account</b> page, type your email and click <b>Forgot password?</b>. Open the email, click the link, and this website lets you choose a new password. Then sign in again in the app.</p>
+    </div></details>
+    <details id="faq-safety"><summary>Someone is being mean, or posted something bad</summary><div>
+      <p>Open their profile (on the <b>Creators</b> page, or <b>View creator</b> in the Library) and click <b>Report</b>, or select their crosshair in the Library and click <b>Report</b>. Reports go to the Purple Crosshair team.</p>
+      <p>Click <b>Block</b> on their profile to stop them following you or seeing your profile. You won't see them or their crosshairs either. If someone is making you feel unsafe, tell a parent, carer or another adult you trust.</p>
+    </div></details>
+    <details id="faq-delete"><summary>How do I delete my account?</summary><div>
+      <p>Sign in, go to <b>Account</b> and click <b>Delete account...</b>. This permanently removes your profile, pictures, description, shared crosshairs, likes, follows and favourites. Crosshairs you added to your own Custom page stay on your PC.</p>
     </div></details>
   </section>
 
@@ -199,7 +232,10 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;colo
 
   <section id="privacy">
     <h2>Privacy</h2>
-    <p>Purple Crosshair keeps your settings, profiles and images on your own PC. It goes online only to check for updates and to load the community Library, and it doesn't send any personal information when it does. To link a profile to a game, it reads only the name of the program in front, such as <code>RobloxPlayerBeta.exe</code>.</p>
+    <p>Purple Crosshair keeps your settings, crosshair profiles and custom images on your own PC. To link a profile to a game, it reads only the name of the program in front, such as <code>RobloxPlayerBeta.exe</code>.</p>
+    <p>Without an account, the app goes online only to check for updates and to load the Library, and it doesn't send personal information.</p>
+    <p>If you make an account, these are stored online (with our database provider, Supabase) so the account features work: your email address, your username, your profile picture, banner and description, the crosshairs you share, who you follow, your likes and favourites, reports you send, and your notifications. Your password is handled by Supabase and is never saved on your PC. Instead, the app stays signed in with a token that only your Windows account can unlock.</p>
+    <p>You can delete your account and everything above at any time from <b>Account</b> &rarr; <b>Delete account...</b> in the app.</p>
   </section>
 
   <section id="contact">
@@ -221,6 +257,65 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;colo
 </footer>
 
 <script>
+/* Links from account emails land here: confirming a new account, or choosing a new password. */
+(function () {
+  var SUPA = 'https://mmjazgkwdrqhrpsyjzwd.supabase.co', KEY = 'sb_publishable_qQYxztHNma7DIDvLOM_iGw_cHOnqFiV';
+  var h = location.hash.replace(/^#/, '');
+  if (!/(^|&)(access_token|error|error_code)=/.test(h)) return;
+  var p = {};
+  h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); });
+  history.replaceState(null, '', location.pathname + location.search);   /* don't leave the sign-in token in the address bar */
+  var box = document.getElementById('acct'), title = document.getElementById('acct-title'), text = document.getElementById('acct-text');
+  var form = document.getElementById('acct-form'), msg = document.getElementById('acct-msg');
+  box.style.display = 'block';
+  if (p.error || p.error_code) {
+    title.textContent = 'That link didn\'t work';
+    text.textContent = (p.error_code === 'otp_expired' ? 'The link has expired or was already used. ' : (p.error_description ? p.error_description + '. ' : '')) +
+      'In the app, go to Account and click "Forgot password?" or "Resend confirmation email" to get a new link.';
+    return;
+  }
+  if (p.type !== 'recovery') {
+    title.textContent = 'Your email is confirmed!';
+    text.textContent = 'Go back to Purple Crosshair, open the Account page and click Sign in.';
+    return;
+  }
+  var token = p.access_token;
+  title.textContent = 'Choose a new password';
+  text.textContent = 'Type a new password for your Purple Crosshair account.';
+  form.hidden = false;
+  document.getElementById('pw1').focus();
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = document.getElementById('pw1').value, b = document.getElementById('pw2').value, btn = document.getElementById('pw-save');
+    if (a.length < 6) { msg.textContent = 'Use at least 6 characters.'; return; }
+    if (a !== b) { msg.textContent = 'The two passwords don\'t match.'; return; }
+    btn.disabled = true;
+    msg.textContent = 'Saving...';
+    fetch(SUPA + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: a })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+    }).then(function (res) {
+      if (res.ok) {
+        form.hidden = true;
+        title.textContent = 'Password changed';
+        text.textContent = 'Go back to Purple Crosshair, open the Account page and sign in with your new password.';
+        msg.textContent = '';
+        fetch(SUPA + '/auth/v1/logout?scope=local', { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + token } });
+        token = null;
+      } else {
+        btn.disabled = false;
+        var m = res.j.msg || res.j.message || res.j.error_description || 'Something went wrong.';
+        if (res.j.error_code === 'same_password') m = 'That\'s the same as your old password. Pick a different one.';
+        else if (res.j.error_code === 'weak_password') m = 'Please use a stronger password.';
+        else if (res.j.error_code === 'session_expired' || res.j.error_code === 'bad_jwt') m = 'This link has expired. Ask for a new one in the app.';
+        msg.textContent = m;
+      }
+    }).catch(function () { btn.disabled = false; msg.textContent = 'Couldn\'t reach the server. Check your internet and try again.'; });
+  });
+})();
 (function () {
   var q = document.getElementById('q'), empty = document.getElementById('empty');
   var items = Array.prototype.slice.call(document.querySelectorAll('main details'));
@@ -232,7 +327,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;colo
       if (term && hit) { d.open = true; shown++; }
       if (!term) d.open = d === items[0];
     });
-    document.querySelectorAll('main section').forEach(function (s) {
+    document.querySelectorAll('main section:not(#acct)').forEach(function (s) {
       var any = s.querySelector('details') ? Array.prototype.some.call(s.querySelectorAll('details'), function (d) { return d.style.display !== 'none'; }) : true;
       s.style.display = (!term || any) ? '' : 'none';
     });
